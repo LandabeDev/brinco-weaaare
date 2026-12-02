@@ -189,10 +189,21 @@
 
   // --- Formulario -----------------------------------------------------------------
 
-  const CASILLAS = ["saltoExtra", "invencible", "subtitulos", "reducirMovimiento", "altoContraste", "textoGrande", "ocultarTiempo"];
+  const CASILLAS = [
+    "saltoExtra",
+    "invencible",
+    "enemigosLentos",
+    "agarreHielo",
+    "subtitulos",
+    "reducirMovimiento",
+    "altoContraste",
+    "textoGrande",
+    "ocultarTiempo",
+  ];
+  const DESPLEGABLES = ["velocidad", "fuerzaViento"]; // valores numéricos
 
   function sincronizarFormulario() {
-    $("op-velocidad").value = String(Juego.opciones.velocidad);
+    DESPLEGABLES.forEach((k) => ($("op-" + k).value = String(Juego.opciones[k])));
     $("op-volumen").value = Math.round(Juego.opciones.volumen * 100);
     $("op-volumen-valor").textContent = Math.round(Juego.opciones.volumen * 100) + " %";
     CASILLAS.forEach((k) => ($("op-" + k).checked = !!Juego.opciones[k]));
@@ -227,9 +238,12 @@
       pintarControles();
       Juego.anunciar("Teclas restauradas.");
     });
-    $("op-velocidad").addEventListener("change", (e) => {
-      Juego.opciones.velocidad = parseFloat(e.target.value) || 1;
-      guardar();
+    DESPLEGABLES.forEach((k) => {
+      $("op-" + k).addEventListener("change", (e) => {
+        const valor = parseFloat(e.target.value);
+        Juego.opciones[k] = isNaN(valor) ? 1 : valor;
+        guardar();
+      });
     });
     $("op-volumen").addEventListener("input", (e) => {
       Juego.opciones.volumen = parseInt(e.target.value, 10) / 100;

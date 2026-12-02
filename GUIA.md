@@ -37,6 +37,15 @@ Cada letra del mapa es una casilla de 32 × 32 píxeles. La jugadora salta unas
 | `C` | Bandera de control: si te caes, vuelves aquí |
 | `G` | Meta |
 | `T` | Trampolín (mecánica de ejemplo) |
+| `E` | Enemigo que patrulla: se aplasta saltándole encima |
+| `B` | Suelo que se rompe al rato de pisarlo (y vuelve) |
+| `I` | Hielo que resbala |
+| `>` `<` | Viento que empuja a ráfagas hacia la derecha / izquierda |
+| `K` | Llave |
+| `P` | Puerta cerrada (dos casillas de alto: pon la `P` abajo) |
+| `D` | Pluma de doble salto (hasta el final del nivel) |
+| `Y` | Interruptor de gravedad al revés |
+| `J` | Jefe final (dos por dos casillas: pon la `J` abajo a la izquierda) |
 | `.` | Aire |
 
 ## Una mecánica nueva (una letra nueva)
@@ -75,6 +84,10 @@ Juego.registrarElemento("M", {
 | ¿Está pulsada una acción? | `Juego.pulsada("saltar")` (izquierda, derecha, saltar, reintentar, pausa) |
 | Opciones de accesibilidad | `Juego.opciones.altoContraste`, `.invencible`, `.velocidad`… |
 | ¿Menos movimiento? | `Juego.movimientoReducido()` |
+| Un dato en el marcador | `Juego.marcador("llaves", "🔑 Llaves 0/1")` y `Juego.quitarMarcador("llaves")` (se borran solos al cambiar de nivel) |
+| Un sonido nuevo con su texto | `Juego.registrarSonido("crac", [420, 90, 0.25, "sawtooth"], "♪ ¡crac!")` |
+| Dar la vuelta a la gravedad | `Juego.invertirGravedad()`; `Juego.sentidoGravedad` vale 1 o -1 |
+| Que una cosa sólida deje de serlo un rato | `cosa.solido = false` (y `true` para volver) |
 | Terminar el nivel | `Juego.ganar()` |
 | Sumar monedas | `Juego.sumarMonedas(n)` |
 | Sonido | `Juego.sonido("salto" \| "moneda" \| "muerte" \| "meta" \| "rebote" \| "golpe")` |
@@ -119,6 +132,9 @@ guarda en el navegador. Vuestras mecánicas tienen que respetarlo:
 | Velocidad del juego | `dt` ya llega más pequeño | Usad siempre `dt` para moverse y para los tiempos, nunca `setTimeout` |
 | Salto extra | Añade un salto en el aire | Nada |
 | Invencible | `Juego.herir()` no mata | Lo que haga daño, con `Juego.herir()` y no con `Juego.morir()` |
+| Enemigos más lentos | Nada | Si tu mecánica es un enemigo, mira `Juego.opciones.enemigosLentos` |
+| Agarre en el hielo | Lo usa el hielo | Nada |
+| Fuerza del viento | Lo usa el viento (1, 0.5 o 0) | Un nivel con viento tiene que poder pasarse con el viento a 0 |
 | Saltar nivel | Botón en la pausa | Nada |
 | Volumen y «mostrar los sonidos» | Cada `Juego.sonido("x")` sale también escrito | Si añadís un sonido, añadid su texto: `Juego.textosSonido.x = "♪ ¡crac!"` |
 | Reducir movimiento | Sin partículas; `t` vale 0 en `dibujar` | Sin temblores, giros ni parpadeos si `Juego.movimientoReducido()` |
@@ -127,7 +143,12 @@ guarda en el navegador. Vuestras mecánicas tienen que respetarlo:
 
 Y nunca algo que parpadee más de tres veces por segundo.
 
+Además, al aparecer o reaparecer, la jugadora tiene un segundo en el que
+`Juego.herir()` no le hace nada, para que no la pillen nada más volver.
+
 ### Qué necesita cada mecánica
+
+Todas estas ya están hechas en `mecanicas/` y se pueden usar como ejemplo:
 
 | Mecánica | Qué ofrecer para que sea accesible |
 |---|---|

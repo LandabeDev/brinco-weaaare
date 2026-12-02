@@ -66,6 +66,20 @@
           </fieldset>
 
           <fieldset>
+            <legend>Mecánicas</legend>
+            <label class="casilla"><input type="checkbox" id="op-enemigosLentos" /> Enemigos y jefe más lentos, con más tiempo de aviso</label>
+            <label class="casilla"><input type="checkbox" id="op-agarreHielo" /> Agarre en el hielo: no resbala</label>
+            <label class="campo">
+              Fuerza del viento
+              <select id="op-fuerzaViento">
+                <option value="1">Normal</option>
+                <option value="0.5">Suave (la mitad)</option>
+                <option value="0">Sin empuje (solo se ve)</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset>
             <legend>Sonido</legend>
             <label class="campo">
               Volumen de los efectos: <output id="op-volumen-valor">80 %</output>
@@ -108,9 +122,21 @@
 
     <!-- 2. Las mecánicas: un archivo por mecánica en mecanicas/. Añade aquí la tuya. -->
     <script src="mecanicas/trampolin.js"></script>
+    <script src="mecanicas/enemigo.js"></script>
+    <script src="mecanicas/suelo-fragil.js"></script>
+    <script src="mecanicas/hielo.js"></script>
+    <script src="mecanicas/viento.js"></script>
+    <script src="mecanicas/llaves-puertas.js"></script>
+    <script src="mecanicas/doble-salto.js"></script>
+    <script src="mecanicas/gravedad.js"></script>
+    <script src="mecanicas/jefe.js"></script>
 
     <!-- 3. Los niveles, en el orden en que se juegan. Añade aquí el tuyo. -->
     <script src="niveles/tutorial.js"></script>
+    <script src="niveles/bosque.js"></script>
+    <script src="niveles/montana-helada.js"></script>
+    <script src="niveles/castillo.js"></script>
+    <script src="niveles/jefe.js"></script>
 
     <script>
       Juego.arrancar();
