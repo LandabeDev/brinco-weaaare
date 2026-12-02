@@ -372,3 +372,32 @@ select {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Selector de niveles (pantalla de inicio) ------------------------------------ */
+
+#pantalla-titulo {
+  overflow-y: auto;
+}
+
+.selector-niveles {
+  margin: 0;
+  padding: 8px 14px 12px;
+  border: 2px solid #6a70a8;
+  border-radius: 12px;
+}
+
+.selector-niveles legend {
+  padding: 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffd23f;
+}
+
+.botones-nivel {
+  gap: 8px;
+}
+
+.nivel-boton {
+  font-size: 17px;
+  padding: 8px 16px;
+}
