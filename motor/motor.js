@@ -802,6 +802,8 @@
     document.getElementById("boton-continuar").addEventListener("click", Juego.continuar);
     document.getElementById("boton-saltar-nivel").addEventListener("click", Juego.saltarNivel);
     document.getElementById("boton-titulo").addEventListener("click", Juego.irAlTitulo);
+    document.getElementById("boton-inicio-nivel").addEventListener("click", Juego.irAlTitulo);
+    document.getElementById("boton-inicio-fin").addEventListener("click", Juego.irAlTitulo);
     document.getElementById("boton-otra").addEventListener("click", Juego.empezar);
     const lista = document.getElementById("lista-niveles");
     lista.textContent = "";

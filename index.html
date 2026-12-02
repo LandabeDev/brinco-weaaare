@@ -107,13 +107,19 @@
       <section id="pantalla-nivel" class="pantalla" aria-labelledby="titulo-nivel" hidden>
         <h2 id="titulo-nivel">¡<span id="nivel-superado-nombre"></span> superado!</h2>
         <p>Siguiente: <b id="nivel-siguiente-nombre"></b></p>
-        <button type="button" id="boton-siguiente">Siguiente nivel</button>
+        <div class="botones">
+          <button type="button" id="boton-siguiente">Siguiente nivel</button>
+          <button type="button" id="boton-inicio-nivel" class="secundario">Volver al inicio</button>
+        </div>
       </section>
 
       <section id="pantalla-fin" class="pantalla" aria-labelledby="titulo-fin" hidden>
         <h2 id="titulo-fin">¡Lo has terminado todo!</h2>
         <p id="fin-resumen"></p>
-        <button type="button" id="boton-otra">Otra vez</button>
+        <div class="botones">
+          <button type="button" id="boton-otra">Otra vez</button>
+          <button type="button" id="boton-inicio-fin" class="secundario">Volver al inicio</button>
+        </div>
       </section>
     </main>
 
