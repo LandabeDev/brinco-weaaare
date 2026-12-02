@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brinco · el plataformas de la clase</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <main class="marco">
+      <canvas id="lienzo" width="960" height="540" tabindex="0" aria-label="Pantalla del juego"></canvas>
+
+      <div id="hud" class="hud" hidden>
+        <span>🗺️ <b id="hud-nivel"></b></span>
+        <span>🪙 <b id="hud-monedas">0</b></span>
+        <span>💀 <b id="hud-muertes">0</b></span>
+        <span>⏱️ <b id="hud-tiempo">0:00</b></span>
+      </div>
+
+      <section id="pantalla-titulo" class="pantalla">
+        <h1>Brinco</h1>
+        <p class="lema">El plataformas que ha construido toda la clase</p>
+        <p class="niveles">Niveles: <span id="lista-niveles"></span></p>
+        <button type="button" id="boton-empezar">Jugar</button>
+        <p class="ayuda">← → o A D para moverte · Espacio para saltar · R para reintentar · Esc para pausar</p>
+      </section>
+
+      <section id="pantalla-pausa" class="pantalla" hidden>
+        <h2>Pausa</h2>
+        <button type="button" id="boton-continuar">Seguir jugando</button>
+      </section>
+
+      <section id="pantalla-nivel" class="pantalla" hidden>
+        <h2>¡<span id="nivel-superado-nombre"></span> superado!</h2>
+        <p>Siguiente: <b id="nivel-siguiente-nombre"></b></p>
+        <button type="button" id="boton-siguiente">Siguiente nivel</button>
+      </section>
+
+      <section id="pantalla-fin" class="pantalla" hidden>
+        <h2>¡Lo has terminado todo!</h2>
+        <p id="fin-resumen"></p>
+        <button type="button" id="boton-otra">Otra vez</button>
+      </section>
+    </main>
+
+    <!-- 1. El motor -->
+    <script src="motor/motor.js"></script>
+    <script src="motor/elementos.js"></script>
+
+    <!-- 2. Las mecánicas: un archivo por mecánica en mecanicas/. Añade aquí la tuya. -->
+    <script src="mecanicas/trampolin.js"></script>
+
+    <!-- 3. Los niveles, en el orden en que se juegan. Añade aquí el tuyo. -->
+    <script src="niveles/tutorial.js"></script>
+
+    <script>
+      Juego.arrancar();
+    </script>
+  </body>
+</html>
