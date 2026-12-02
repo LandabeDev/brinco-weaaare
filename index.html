@@ -11,40 +11,99 @@
       <canvas id="lienzo" width="960" height="540" tabindex="0" aria-label="Pantalla del juego"></canvas>
 
       <div id="hud" class="hud" hidden>
-        <span>🗺️ <b id="hud-nivel"></b></span>
-        <span>🪙 <b id="hud-monedas">0</b></span>
-        <span>💀 <b id="hud-muertes">0</b></span>
-        <span>⏱️ <b id="hud-tiempo">0:00</b></span>
+        <span><span aria-hidden="true">🗺️</span><span class="solo-lector">Nivel:</span> <b id="hud-nivel"></b></span>
+        <span><span aria-hidden="true">🪙</span><span class="solo-lector">Monedas:</span> <b id="hud-monedas">0</b></span>
+        <span><span aria-hidden="true">💀</span><span class="solo-lector">Caídas:</span> <b id="hud-muertes">0</b></span>
+        <span id="hud-caja-tiempo"><span aria-hidden="true">⏱️</span><span class="solo-lector">Tiempo:</span> <b id="hud-tiempo">0:00</b></span>
       </div>
 
-      <section id="pantalla-titulo" class="pantalla">
-        <h1>Brinco</h1>
+      <!-- Si suena algo, también se ve aquí (opción «Mostrar los sonidos») -->
+      <div id="subtitulos" class="subtitulos" aria-hidden="true" hidden></div>
+
+      <section id="pantalla-titulo" class="pantalla" aria-labelledby="titulo-juego">
+        <h1 id="titulo-juego">Brinco</h1>
         <p class="lema">El plataformas que ha construido toda la clase</p>
         <p class="niveles">Niveles: <span id="lista-niveles"></span></p>
-        <button type="button" id="boton-empezar">Jugar</button>
-        <p class="ayuda">← → o A D para moverte · Espacio para saltar · R para reintentar · Esc para pausar</p>
+        <div class="botones">
+          <button type="button" id="boton-empezar">Jugar</button>
+          <button type="button" id="boton-abrir-opciones" class="secundario">Opciones</button>
+        </div>
+        <p class="ayuda" id="ayuda-teclas">← → o A D para moverte · Espacio para saltar · R para reintentar · Esc para pausar</p>
       </section>
 
-      <section id="pantalla-pausa" class="pantalla" hidden>
-        <h2>Pausa</h2>
-        <button type="button" id="boton-continuar">Seguir jugando</button>
+      <section id="pantalla-pausa" class="pantalla" aria-labelledby="titulo-pausa" hidden>
+        <h2 id="titulo-pausa">Pausa</h2>
+        <div class="botones">
+          <button type="button" id="boton-continuar">Seguir jugando</button>
+          <button type="button" id="boton-abrir-opciones-pausa" class="secundario">Opciones</button>
+          <button type="button" id="boton-saltar-nivel" class="secundario">Saltar este nivel</button>
+          <button type="button" id="boton-titulo" class="secundario">Volver al inicio</button>
+        </div>
       </section>
 
-      <section id="pantalla-nivel" class="pantalla" hidden>
-        <h2>¡<span id="nivel-superado-nombre"></span> superado!</h2>
+      <section id="pantalla-opciones" class="pantalla opciones" aria-labelledby="titulo-opciones" hidden>
+        <h2 id="titulo-opciones" tabindex="-1">Opciones</h2>
+        <div class="grupos">
+          <fieldset>
+            <legend>Controles</legend>
+            <ul id="lista-controles" class="lista-controles"></ul>
+            <button type="button" id="boton-restaurar-teclas" class="secundario">Restaurar teclas</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Ayudas</legend>
+            <label class="campo">
+              Velocidad del juego
+              <select id="op-velocidad">
+                <option value="1">Normal (100 %)</option>
+                <option value="0.75">Más lenta (75 %)</option>
+                <option value="0.5">Muy lenta (50 %)</option>
+              </select>
+            </label>
+            <label class="casilla"><input type="checkbox" id="op-saltoExtra" /> Salto extra en todos los niveles</label>
+            <label class="casilla"><input type="checkbox" id="op-invencible" /> Invencible: lo que hace daño no te mata</label>
+            <p class="nota">En la pausa también puedes saltarte un nivel.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Sonido</legend>
+            <label class="campo">
+              Volumen de los efectos: <output id="op-volumen-valor">80 %</output>
+              <input type="range" id="op-volumen" min="0" max="100" step="10" />
+            </label>
+            <label class="casilla"><input type="checkbox" id="op-subtitulos" /> Mostrar los sonidos en pantalla</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Pantalla</legend>
+            <label class="casilla"><input type="checkbox" id="op-reducirMovimiento" /> Reducir el movimiento</label>
+            <label class="casilla"><input type="checkbox" id="op-altoContraste" /> Alto contraste</label>
+            <label class="casilla"><input type="checkbox" id="op-textoGrande" /> Texto grande</label>
+            <label class="casilla"><input type="checkbox" id="op-ocultarTiempo" /> Ocultar el tiempo</label>
+          </fieldset>
+        </div>
+        <button type="button" id="boton-cerrar-opciones">Volver</button>
+      </section>
+
+      <section id="pantalla-nivel" class="pantalla" aria-labelledby="titulo-nivel" hidden>
+        <h2 id="titulo-nivel">¡<span id="nivel-superado-nombre"></span> superado!</h2>
         <p>Siguiente: <b id="nivel-siguiente-nombre"></b></p>
         <button type="button" id="boton-siguiente">Siguiente nivel</button>
       </section>
 
-      <section id="pantalla-fin" class="pantalla" hidden>
-        <h2>¡Lo has terminado todo!</h2>
+      <section id="pantalla-fin" class="pantalla" aria-labelledby="titulo-fin" hidden>
+        <h2 id="titulo-fin">¡Lo has terminado todo!</h2>
         <p id="fin-resumen"></p>
         <button type="button" id="boton-otra">Otra vez</button>
       </section>
     </main>
 
+    <!-- Avisos para el lector de pantalla: vidas, nivel superado, fin… -->
+    <div id="anuncios" class="solo-lector" aria-live="polite" aria-atomic="true"></div>
+
     <!-- 1. El motor -->
     <script src="motor/motor.js"></script>
+    <script src="motor/opciones.js"></script>
     <script src="motor/elementos.js"></script>
 
     <!-- 2. Las mecánicas: un archivo por mecánica en mecanicas/. Añade aquí la tuya. -->

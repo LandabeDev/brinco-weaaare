@@ -24,7 +24,10 @@ rama, y una persona del equipo (el team lead) revisa e integra.
 ## El juego tiene que ser accesible
 
 Un juego accesible no es un juego fácil: es uno al que puede jugar más gente.
-Cuando añadas algo, piensa en esto:
+Ya hay un menú de Opciones (`motor/opciones.js`) con las ayudas básicas: cada
+mecánica nueva tiene que respetarlo. Mira la sección «Accesibilidad» de
+`GUIA.md`, con la tabla de qué necesita cada mecánica. Cuando añadas algo,
+piensa en esto:
 
 - Todo se juega con teclado, y mejor si los controles se pueden cambiar.
 - Nada se comunica solo con color o solo con sonido: si suena, también se ve.

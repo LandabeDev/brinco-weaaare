@@ -69,7 +69,12 @@ Juego.registrarElemento("M", {
 | Qué | Cómo |
 |---|---|
 | Hacer que la jugadora salte | `Juego.saltar(fuerza)` (por defecto `Juego.ajustes.salto`) |
-| Perder una vida | `Juego.morir()` |
+| Hacer daño (pinchos, enemigos…) | `Juego.herir()`: respeta la ayuda «Invencible» |
+| Perder una vida sí o sí (caerse, reintentar) | `Juego.morir()` |
+| Avisar al lector de pantalla | `Juego.anunciar("Has cogido la llave")` |
+| ¿Está pulsada una acción? | `Juego.pulsada("saltar")` (izquierda, derecha, saltar, reintentar, pausa) |
+| Opciones de accesibilidad | `Juego.opciones.altoContraste`, `.invencible`, `.velocidad`… |
+| ¿Menos movimiento? | `Juego.movimientoReducido()` |
 | Terminar el nivel | `Juego.ganar()` |
 | Sumar monedas | `Juego.sumarMonedas(n)` |
 | Sonido | `Juego.sonido("salto" \| "moneda" \| "muerte" \| "meta" \| "rebote" \| "golpe")` |
@@ -102,6 +107,38 @@ Juego.al("muerte", (jugadora) => {});
 Juego.al("meta", (nivel) => {});
 Juego.al("fotograma", (dt) => {}); // cada fotograma mientras se juega
 ```
+
+## Accesibilidad
+
+El juego tiene un menú de **Opciones** (en el título y en la pausa) que se
+guarda en el navegador. Vuestras mecánicas tienen que respetarlo:
+
+| Opción | Qué hace el motor | Qué tiene que hacer vuestra mecánica |
+|---|---|---|
+| Controles | Las teclas se pueden cambiar | Para las acciones básicas, `Juego.pulsada("saltar")` en vez de `Juego.teclas.Space`. Si usáis una tecla nueva, ponedla en `GUIA.md` y en la ayuda |
+| Velocidad del juego | `dt` ya llega más pequeño | Usad siempre `dt` para moverse y para los tiempos, nunca `setTimeout` |
+| Salto extra | Añade un salto en el aire | Nada |
+| Invencible | `Juego.herir()` no mata | Lo que haga daño, con `Juego.herir()` y no con `Juego.morir()` |
+| Saltar nivel | Botón en la pausa | Nada |
+| Volumen y «mostrar los sonidos» | Cada `Juego.sonido("x")` sale también escrito | Si añadís un sonido, añadid su texto: `Juego.textosSonido.x = "♪ ¡crac!"` |
+| Reducir movimiento | Sin partículas; `t` vale 0 en `dibujar` | Sin temblores, giros ni parpadeos si `Juego.movimientoReducido()` |
+| Alto contraste | Fondo liso oscuro y bordes blancos | Dibujad un borde blanco o negro si `Juego.opciones.altoContraste` |
+| Lector de pantalla | Anuncia nivel, caídas, banderas y meta | Anunciad lo importante con `Juego.anunciar("…")` |
+
+Y nunca algo que parpadee más de tres veces por segundo.
+
+### Qué necesita cada mecánica
+
+| Mecánica | Qué ofrecer para que sea accesible |
+|---|---|
+| Enemigos que se pisan | Forma y sonido propios, no solo color. Hacen daño con `Juego.herir()`. Un modo de ayuda en el que no hagan daño o vayan más lentos |
+| Suelo que se rompe | Aviso antes de romperse: grietas que se ven y un sonido. El temblor, solo si no hay movimiento reducido. Que el tiempo se cuente con `dt` |
+| Hielo que resbala | Se hace cambiando la `friccion` solo en esas casillas. Opción de «agarre en el hielo» |
+| Viento que empuja | Flechas o líneas que marquen la dirección, no solo partículas. Aviso antes de cada ráfaga. Fuerza ajustable |
+| Llaves y puertas | Mostrar en el marcador «Llave 0/1». Puerta cerrada con icono y texto, no solo color. Anunciarlo con `Juego.anunciar` |
+| Doble salto | Ya existe (`saltosExtra`) y, como ayuda, la opción «Salto extra» da uno más en todos los niveles |
+| Gravedad al revés | Avisar antes de que cambie, con un indicador que se vea. Mejor alternar con una pulsación que mantener una tecla. Cuidado con los giros bruscos de cámara |
+| Jefe final | Que avise antes de cada ataque. Barra de vida con número. Nada de machacar botones. Que se pueda saltar (pausa → «Saltar este nivel») y que respete «Invencible» |
 
 ## Probar solo vuestro nivel
 
