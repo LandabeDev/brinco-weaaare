@@ -302,3 +302,73 @@ select {
     transform: none;
   }
 }
+
+/* --- Responsive ---------------------------------------------------------------- */
+
+/* El menú de opciones ocupa toda la ventana y se desplaza por dentro.
+   La cabecera (con Volver) queda fija arriba, así que siempre se ve. */
+.pantalla.opciones {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  border-radius: 0;
+  background: #1b1f3b;
+  padding: 16px;
+}
+
+.cabecera-opciones {
+  position: sticky;
+  top: -16px;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 10px;
+  background: #1b1f3b;
+}
+
+.cabecera-opciones h2 {
+  font-size: 32px;
+}
+
+@media (max-width: 720px) {
+  /* En el móvil, todo el juego ocupa la pantalla y no solo el marco 16:9 */
+  .pantalla:not(.opciones) {
+    position: fixed;
+    inset: 0;
+    border-radius: 0;
+    padding: 16px;
+  }
+
+  .hud {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 10px;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 64px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  button {
+    font-size: 20px;
+    padding: 12px 24px;
+  }
+
+  button.secundario {
+    font-size: 18px;
+  }
+
+  .grupos {
+    grid-template-columns: 1fr;
+  }
+}
