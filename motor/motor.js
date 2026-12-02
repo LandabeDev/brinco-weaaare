@@ -61,7 +61,11 @@
       altoContraste: false,
       textoGrande: false,
       ocultarTiempo: false,
+      enemigosLentos: false, // enemigos y jefe van a la mitad y avisan con más tiempo
+      agarreHielo: false, // el hielo no resbala
+      fuerzaViento: 1, // 1 · 0.5 · 0: cuánto empuja el viento
     },
+    sentidoGravedad: 1, // 1 hacia abajo · -1 al revés (Juego.invertirGravedad())
     // Qué teclas hacen cada cosa. Se pueden cambiar desde Opciones.
     controles: {
       izquierda: ["ArrowLeft", "KeyA"],
@@ -122,6 +126,35 @@
     return Juego.opciones.reducirMovimiento;
   };
 
+  // Un dato extra en el marcador (llaves, jefe, poderes…). Se borra al cambiar de nivel.
+  Juego.marcador = function (id, texto) {
+    let caja = document.getElementById("hud-extra-" + id);
+    if (!caja) {
+      caja = document.createElement("span");
+      caja.id = "hud-extra-" + id;
+      caja.className = "hud-extra";
+      document.getElementById("hud").append(caja);
+    }
+    caja.textContent = texto;
+  };
+  Juego.quitarMarcador = function (id) {
+    const caja = document.getElementById("hud-extra-" + id);
+    if (caja) caja.remove();
+  };
+  function borrarMarcadores() {
+    document.querySelectorAll(".hud-extra").forEach((caja) => caja.remove());
+  }
+
+  // Gravedad al revés: la jugadora cae hacia arriba y camina por el techo.
+  Juego.invertirGravedad = function () {
+    Juego.sentidoGravedad *= -1;
+    const j = Juego.jugadora;
+    j.vy *= 0.3;
+    j.enSuelo = false;
+    j.coyote = 0;
+    Juego.emitir("gravedad", Juego.sentidoGravedad);
+  };
+
   // --- Sonido (sin archivos: se fabrica con el navegador) -----------------
 
   let audio = null;
@@ -153,6 +186,14 @@
     clearTimeout(temporizadorSubtitulo);
     temporizadorSubtitulo = setTimeout(() => (caja.hidden = true), 1200);
   }
+
+  // Un sonido nuevo para vuestra mecánica, con su texto en pantalla:
+  // Juego.registrarSonido("crac", [400, 90, 0.25, "sawtooth"], "♪ ¡crac!")
+  // [frecuencia al empezar, frecuencia al acabar, segundos, tipo de onda]
+  Juego.registrarSonido = function (nombre, datos, texto) {
+    SONIDOS[nombre] = datos;
+    if (texto) Juego.textosSonido[nombre] = texto;
+  };
 
   Juego.sonido = function (nombre) {
     mostrarSonido(nombre);
@@ -225,6 +266,7 @@
       });
     });
     Juego.inicio = { x: inicio.x * T + 5, y: inicio.y * T + 4 };
+    borrarMarcadores();
     reaparecer();
     Juego.tiempoNivel = 0;
     Juego.estado = "jugando";
@@ -235,6 +277,7 @@
   Juego.cargarNivel = cargarNivel;
 
   function reaparecer() {
+    Juego.sentidoGravedad = 1; // siempre se vuelve con la gravedad normal
     Juego.jugadora = {
       x: Juego.inicio.x,
       y: Juego.inicio.y,
@@ -249,6 +292,7 @@
       saltosHechos: 0,
       estira: 1, // para la animación de estirarse y aplastarse
       sobre: null,
+      gracia: 1, // segundos a salvo de Juego.herir() al aparecer
     };
     Juego.camara.x = Math.max(0, Juego.jugadora.x - ANCHO / 2);
   }
@@ -271,8 +315,9 @@
   // así la ayuda «Invencible» funciona también con vuestra mecánica.
   Juego.herir = function () {
     if (Juego.estado !== "jugando") return;
-    if (!Juego.opciones.invencible) return Juego.morir();
     const j = Juego.jugadora;
+    if (j.gracia > 0) return; // recién aparecida: un momento a salvo
+    if (!Juego.opciones.invencible) return Juego.morir();
     if (j.tocada > 0) return;
     j.tocada = 0.4; // un momento sin repetir el aviso
     // Rebota hacia arriba: así sale de un foso con pinchos en vez de caer
@@ -313,7 +358,7 @@
 
   Juego.saltar = function (fuerza) {
     const j = Juego.jugadora;
-    j.vy = -(fuerza || Juego.ajustes.salto);
+    j.vy = -(fuerza || Juego.ajustes.salto) * Juego.sentidoGravedad;
     j.enSuelo = false;
     j.coyote = 0;
     if (!Juego.movimientoReducido()) j.estira = 1.35;
@@ -340,7 +385,8 @@
       }
     }
     Juego.cosas.forEach((c) => {
-      if (c.viva && c.def.solido) lista.push(Object.assign(c, { unaDireccion: !!c.def.unaDireccion }));
+      // cosa.solido = false hace que una cosa sólida deje de serlo un rato (suelo roto…)
+      if (c.viva && c.def.solido && c.solido !== false) lista.push(Object.assign(c, { unaDireccion: !!c.def.unaDireccion }));
     });
     return lista;
   }
@@ -352,6 +398,7 @@
     const der = Juego.pulsada("derecha");
     const saltosExtra = a.saltosExtra + (Juego.opciones.saltoExtra ? 1 : 0);
     j.tocada = Math.max(0, (j.tocada || 0) - dt);
+    j.gracia = Math.max(0, (j.gracia || 0) - dt);
     const direccion = (der ? 1 : 0) - (izq ? 1 : 0);
 
     // Correr con aceleración y frenar con fricción
@@ -384,18 +431,28 @@
       }
     }
 
+    // g = 1 si la gravedad tira hacia abajo, -1 si está al revés.
+    // «vy * g» es la velocidad medida hacia el suelo, sea cual sea el suelo.
+    const g = Juego.sentidoGravedad;
+
     // Salto más corto si se suelta la tecla
     const saltando = Juego.pulsada("saltar");
-    if (j.vy >= 0) j.rebotando = false;
-    if (!saltando && j.vy < -200 && !j.rebotando) j.vy += a.gravedad * 1.2 * dt;
+    if (j.vy * g >= 0) j.rebotando = false;
+    if (!saltando && j.vy * g < -200 && !j.rebotando) j.vy += a.gravedad * 1.2 * dt * g;
 
-    j.vy = Math.min(j.vy + a.gravedad * dt, 1400);
+    j.vy = Math.max(-1400, Math.min(j.vy + a.gravedad * dt * g, 1400));
 
     // Si va encima de algo que se mueve, se mueve con ello
     if (j.sobre && j.sobre.dx) j.x += j.sobre.dx;
 
     // Mover en horizontal y resolver choques
     j.x += j.vx * dt;
+    // No se puede salir del mapa por los lados (ni saltando por encima)
+    const anchoMapa = Math.max(...Juego.mapa.map((f) => f.length)) * T;
+    if (j.x < 0 || j.x + j.w > anchoMapa) {
+      j.x = Math.max(0, Math.min(anchoMapa - j.w, j.x));
+      j.vx = 0;
+    }
     for (const s of solidosCerca(j)) {
       if (s.unaDireccion || !chocan(j, s)) continue;
       if (j.vx > 0) j.x = s.x - j.w;
@@ -412,7 +469,8 @@
     for (const s of solidosCerca(j)) {
       if (!chocan(j, s)) continue;
       if (s.unaDireccion) {
-        if (j.vy >= 0 && yAntes + j.h <= s.y + 4) {
+        // Las plataformas que se atraviesan solo sostienen con la gravedad normal
+        if (g > 0 && j.vy >= 0 && yAntes + j.h <= s.y + 4) {
           j.y = s.y - j.h;
           j.vy = 0;
           j.enSuelo = true;
@@ -420,12 +478,12 @@
         }
         continue;
       }
-      if (j.vy > 0) {
-        j.y = s.y - j.h;
+      if (j.vy > 0) j.y = s.y - j.h; // choca por arriba de la casilla
+      else if (j.vy < 0) j.y = s.y + s.h; // choca por debajo
+      if (j.vy * g > 0) {
+        // iba hacia «su» suelo: ha aterrizado
         j.enSuelo = true;
         j.sobre = s;
-      } else if (j.vy < 0) {
-        j.y = s.y + s.h;
       }
       j.vy = 0;
     }
@@ -436,7 +494,7 @@
     j.estira += (1 - j.estira) * Math.min(1, dt * 12);
 
     // Caerse del mapa
-    if (j.y > Juego.mapa.length * T + 200) Juego.morir();
+    if (j.y > Juego.mapa.length * T + 200 || j.y < -400) Juego.morir();
   }
 
   // --- Bucle --------------------------------------------------------------------
@@ -587,6 +645,18 @@
   function dibujarJugadora(t) {
     const j = Juego.jugadora;
     if (!j) return;
+    // Con la gravedad al revés se dibuja boca abajo (sin girar la cámara)
+    if (Juego.sentidoGravedad < 0) {
+      ctx.save();
+      ctx.translate(0, j.y + j.h / 2);
+      ctx.scale(1, -1);
+      ctx.translate(0, -(j.y + j.h / 2));
+    }
+    dibujarCuerpo(j);
+    if (Juego.sentidoGravedad < 0) ctx.restore();
+  }
+
+  function dibujarCuerpo(j) {
     const cx = j.x + j.w / 2;
     const base = j.y + j.h;
     const ancho = j.w * (2 - j.estira) * 1.1;
