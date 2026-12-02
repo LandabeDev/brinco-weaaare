@@ -778,6 +778,13 @@
   Juego.siguienteNivel = function () {
     cargarNivel(Juego.nivelActual + 1);
   };
+  // Desde el selector de niveles: empieza ese nivel con las estadísticas a cero
+  Juego.elegirNivel = function (indice) {
+    Juego.monedas = 0;
+    Juego.muertes = 0;
+    Juego.tiempo = 0;
+    cargarNivel(indice);
+  };
   Juego.continuar = function () {
     Juego.estado = "jugando";
     actualizarPantallas();
@@ -796,7 +803,16 @@
     document.getElementById("boton-saltar-nivel").addEventListener("click", Juego.saltarNivel);
     document.getElementById("boton-titulo").addEventListener("click", Juego.irAlTitulo);
     document.getElementById("boton-otra").addEventListener("click", Juego.empezar);
-    document.getElementById("lista-niveles").textContent = Juego.niveles.map((n) => n.nombre).join(" · ");
+    const lista = document.getElementById("lista-niveles");
+    lista.textContent = "";
+    Juego.niveles.forEach((nivel, i) => {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "secundario nivel-boton";
+      boton.textContent = `${i + 1}. ${nivel.nombre}`;
+      boton.addEventListener("click", () => Juego.elegirNivel(i));
+      lista.append(boton);
+    });
     if (Juego.niveles.length && location.hash.startsWith("#nivel=")) {
       cargarNivel(Math.min(Juego.niveles.length - 1, parseInt(location.hash.slice(7), 10) - 1));
     } else {
