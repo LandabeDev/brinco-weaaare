@@ -20,9 +20,11 @@ Juego.registrarElemento("o", {
     J.particulas(moneda.x + 8, moneda.y + 10, "#FFD23F", 10);
     J.emitir("moneda", moneda);
   },
-  dibujar(ctx, moneda, t) {
-    const giro = Math.abs(Math.cos(t * 4 + moneda.x));
-    ctx.translate(moneda.x + 8, moneda.y + 10 + Math.sin(t * 3 + moneda.x) * 2);
+  dibujar(ctx, moneda, t, J) {
+    // Con movimiento reducido, la moneda no gira ni flota
+    const quieta = J.movimientoReducido();
+    const giro = quieta ? 1 : Math.abs(Math.cos(t * 4 + moneda.x));
+    ctx.translate(moneda.x + 8, moneda.y + 10 + (quieta ? 0 : Math.sin(t * 3 + moneda.x) * 2));
     ctx.fillStyle = "#FFD23F";
     ctx.beginPath();
     ctx.ellipse(0, 0, 8 * giro + 1, 10, 0, 0, Math.PI * 2);
@@ -38,16 +40,19 @@ Juego.registrarElemento("o", {
 Juego.registrarElemento("^", {
   crear: (x, y) => ({ x: x + 3, y: y + 16, w: 26, h: 16 }),
   tocar(pinchos, jugadora, J) {
-    J.morir();
+    J.herir(); // herir y no morir: así respeta la ayuda «Invencible»
   },
-  dibujar(ctx, p) {
+  dibujar(ctx, p, t, J) {
     ctx.fillStyle = "#C9D1D9";
+    ctx.strokeStyle = "#000000";
+    ctx.lineWidth = 2;
     for (let i = 0; i < 3; i++) {
       ctx.beginPath();
       ctx.moveTo(p.x - 3 + i * 10.6, p.y + 16);
       ctx.lineTo(p.x + 2.3 + i * 10.6, p.y);
       ctx.lineTo(p.x + 7.6 + i * 10.6, p.y + 16);
       ctx.fill();
+      if (J.opciones.altoContraste) ctx.stroke();
     }
   },
 });
@@ -59,11 +64,12 @@ Juego.registrarElemento("C", {
     if (bandera.activa) return;
     bandera.activa = true;
     J.inicio = { x: bandera.x, y: bandera.y + 32 };
-    J.sonido("moneda");
+    J.sonido("bandera");
     J.particulas(bandera.x + 7, bandera.y + 10, "#5BC04A", 14);
+    J.anunciar("Bandera de control. Si te caes, vuelves aquí.");
   },
-  dibujar(ctx, b, t) {
-    ctx.fillStyle = "#555";
+  dibujar(ctx, b, t, J) {
+    ctx.fillStyle = J.opciones.altoContraste ? "#FFFFFF" : "#555";
     ctx.fillRect(b.x, b.y, 4, 64);
     ctx.fillStyle = b.activa ? "#5BC04A" : "#BBBBBB";
     ctx.beginPath();
@@ -71,6 +77,16 @@ Juego.registrarElemento("C", {
     ctx.lineTo(b.x + 26, b.y + 10 + Math.sin(t * 5) * 2);
     ctx.lineTo(b.x + 4, b.y + 20);
     ctx.fill();
+    // No solo color: la bandera activa lleva una marca ✓
+    if (b.activa) {
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(b.x + 8, b.y + 11);
+      ctx.lineTo(b.x + 12, b.y + 15);
+      ctx.lineTo(b.x + 19, b.y + 6);
+      ctx.stroke();
+    }
   },
 });
 

@@ -26,8 +26,8 @@ Juego.registrarElemento("T", {
     J.particulas(trampolin.x + 14, trampolin.y, "#7C4DFF", 8);
   },
 
-  dibujar(ctx, tr) {
-    const hundido = tr.aplastado * 6;
+  dibujar(ctx, tr, t, J) {
+    const hundido = J.movimientoReducido() ? 0 : tr.aplastado * 6;
     ctx.fillStyle = "#444";
     ctx.fillRect(tr.x + 3, tr.y + 6, 4, 8);
     ctx.fillRect(tr.x + 21, tr.y + 6, 4, 8);
@@ -35,5 +35,11 @@ Juego.registrarElemento("T", {
     ctx.beginPath();
     ctx.roundRect(tr.x, tr.y + hundido, 28, 8 - hundido / 2, 4);
     ctx.fill();
+    // Accesibilidad: en alto contraste, borde blanco para que se vea sobre el fondo oscuro
+    if (J.opciones.altoContraste) {
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
   },
 });

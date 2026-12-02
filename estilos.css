@@ -28,9 +28,25 @@ canvas {
 }
 
 canvas:focus-visible,
-button:focus-visible {
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+h2:focus-visible {
   outline: 4px solid #ffd23f;
   outline-offset: 4px;
+}
+
+/* Solo para el lector de pantalla: no se ve, pero se lee */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .hud {
@@ -39,11 +55,27 @@ button:focus-visible {
   left: 12px;
   right: 12px;
   display: flex;
+  flex-wrap: wrap;
   gap: 18px;
   padding: 8px 16px;
   border-radius: 12px;
-  background: rgba(27, 31, 59, 0.75);
+  background: rgba(27, 31, 59, 0.85);
   font-size: 18px;
+  pointer-events: none;
+}
+
+/* Los sonidos, también por escrito */
+.subtitulos {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
   pointer-events: none;
 }
 
@@ -58,12 +90,21 @@ button:focus-visible {
   padding: 24px;
   text-align: center;
   border-radius: 16px;
-  background: rgba(27, 31, 59, 0.82);
+  background: rgba(27, 31, 59, 0.9);
 }
 
 .pantalla[hidden],
-.hud[hidden] {
+.hud[hidden],
+.subtitulos[hidden],
+#hud-caja-tiempo[hidden] {
   display: none;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 h1 {
@@ -71,7 +112,7 @@ h1 {
   font-size: clamp(56px, 12vw, 112px);
   letter-spacing: 4px;
   color: #ffd23f;
-  text-shadow: 0 6px 0 #ff5a5f;
+  text-shadow: 0 6px 0 #d6383f;
 }
 
 h2 {
@@ -87,9 +128,10 @@ h2 {
 .niveles,
 .ayuda {
   margin: 0;
-  opacity: 0.85;
+  font-size: 17px;
 }
 
+/* Rojo más oscuro que el original para que el texto blanco se lea bien (contraste 4,7:1) */
 button {
   font: inherit;
   font-size: 24px;
@@ -97,13 +139,166 @@ button {
   padding: 12px 36px;
   border: 0;
   border-radius: 999px;
-  background: #ff5a5f;
+  background: #d6383f;
   color: #ffffff;
-  box-shadow: 0 6px 0 #b8323a;
+  box-shadow: 0 6px 0 #8f1f25;
   cursor: pointer;
+}
+
+button.secundario {
+  font-size: 20px;
+  padding: 10px 24px;
+  background: #2f3566;
+  box-shadow: 0 5px 0 #151833;
+  border: 2px solid #c9cdf2;
 }
 
 button:active {
   transform: translateY(4px);
-  box-shadow: 0 2px 0 #b8323a;
+  box-shadow: 0 2px 0 #8f1f25;
+}
+
+/* --- Menú de opciones ------------------------------------------------------- */
+
+.pantalla.opciones {
+  justify-content: flex-start;
+  overflow-y: auto;
+  padding: 16px 20px;
+  gap: 10px;
+}
+
+.grupos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+}
+
+fieldset {
+  margin: 0;
+  padding: 8px 14px 12px;
+  border: 2px solid #6a70a8;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+legend {
+  padding: 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffd23f;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 17px;
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.casilla input {
+  width: 22px;
+  height: 22px;
+  accent-color: #ffd23f;
+  flex: none;
+}
+
+select,
+input[type="range"] {
+  font: inherit;
+  font-size: 17px;
+  accent-color: #ffd23f;
+}
+
+select {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 2px solid #c9cdf2;
+  background: #ffffff;
+  color: #1b1f3b;
+}
+
+.nota {
+  margin: 0;
+  font-size: 15px;
+  color: #dfe2ff;
+}
+
+.lista-controles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lista-controles li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.lista-controles button {
+  font-size: 15px;
+  padding: 4px 14px;
+  box-shadow: none;
+}
+
+/* --- Opciones de accesibilidad ------------------------------------------------- */
+
+.texto-grande .hud,
+.texto-grande .subtitulos {
+  font-size: 26px;
+}
+.texto-grande .ayuda,
+.texto-grande .niveles,
+.texto-grande .campo,
+.texto-grande .casilla,
+.texto-grande .lista-controles li {
+  font-size: 21px;
+}
+.texto-grande .lema {
+  font-size: 26px;
+}
+
+.alto-contraste .hud,
+.alto-contraste .subtitulos {
+  background: #000000;
+  border: 2px solid #ffffff;
+}
+.alto-contraste .pantalla {
+  background: #000000;
+}
+.alto-contraste button {
+  border: 3px solid #ffffff;
+}
+.alto-contraste fieldset {
+  border-color: #ffffff;
+}
+.alto-contraste .nota {
+  color: #ffffff;
+}
+
+.movimiento-reducido button:active {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:active {
+    transform: none;
+  }
 }
