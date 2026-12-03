@@ -24,13 +24,14 @@
   const lienzo = document.getElementById("lienzo");
   const ctx = lienzo.getContext("2d");
 
+  // Gama fieltro: la misma en todos los niveles
   const TEMA_BASE = {
-    cielo: ["#7FD3FF", "#D9F3FF"],
-    montes: ["#9FD6A8", "#6DBA80"],
-    tierra: "#7A4B2A",
-    hierba: "#5BC04A",
-    madera: "#C98A4B",
-    jugadora: "#FF5A5F",
+    cielo: ["#9CC4C0", "#D8EBE5"],
+    montes: ["#7CA6A4", "#638F8C"],
+    tierra: "#C8762F",
+    hierba: "#8FC9C4",
+    madera: "#EDE3CC",
+    jugadora: "#8FC9C4",
   };
 
   const Juego = (window.Juego = {
@@ -245,7 +246,7 @@
   function cargarNivel(indice) {
     const nivel = Juego.niveles[indice];
     Juego.nivelActual = indice;
-    Juego.tema = Object.assign({}, TEMA_BASE, nivel.tema || {});
+    Juego.tema = Object.assign({}, TEMA_BASE); // misma gama en todos los niveles
     Juego.mapa = nivel.mapa.map((fila) => fila.split(""));
     Juego.cosas = [];
     let inicio = { x: 2, y: 2 };
@@ -594,13 +595,13 @@
         const x = cx * T;
         const y = cy * T;
         if (c === "#") {
-          ctx.fillStyle = tema.tierra;
+          ctx.fillStyle = Juego.fieltro.estilo(tema.tierra);
           ctx.fillRect(x, y, T, T);
           ctx.fillStyle = "rgba(0,0,0,0.08)";
           ctx.fillRect(x + 6, y + 14, 4, 4);
           ctx.fillRect(x + 20, y + 22, 5, 5);
           if (casilla(cx, cy - 1) !== "#") {
-            ctx.fillStyle = tema.hierba;
+            ctx.fillStyle = Juego.fieltro.estilo(tema.hierba);
             ctx.fillRect(x, y, T, 9);
             ctx.fillRect(x + 4, y + 9, 6, 3);
             ctx.fillRect(x + 18, y + 9, 8, 3);
@@ -610,7 +611,7 @@
             }
           }
         } else if (c === "=") {
-          ctx.fillStyle = tema.madera;
+          ctx.fillStyle = Juego.fieltro.estilo(tema.madera);
           ctx.fillRect(x, y, T, 10);
           ctx.fillStyle = "rgba(0,0,0,0.18)";
           ctx.fillRect(x, y + 7, T, 3);
@@ -657,6 +658,8 @@
   }
 
   function dibujarCuerpo(j) {
+    // Si hay un dibujo propio del personaje (motor/fieltro-dibujo.js), se usa ese
+    if (Juego.dibujarJugadora) return Juego.dibujarJugadora(ctx, j, Juego.movimientoReducido());
     const cx = j.x + j.w / 2;
     const base = j.y + j.h;
     const ancho = j.w * (2 - j.estira) * 1.1;
