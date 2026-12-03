@@ -7,12 +7,12 @@
 Juego.registrarNivel({
   nombre: "El jefe",
   tema: {
-    cielo: ["#3B0D1F", "#7A2E3A"],
-    montes: ["#5A1A2B", "#451322"],
-    tierra: "#4A2C2A",
-    hierba: "#A0522D",
-    madera: "#C98A4B",
-    jugadora: "#FFD23F",
+    cielo: ["#F0B27A", "#F7D9A8"],
+    montes: ["#D98A5A", "#B86A44"],
+    tierra: "#A4502A",
+    hierba: "#E0A22A",
+    madera: "#F2E3C6",
+    jugadora: "#8FC9C4",
   },
   mapa: [
     "#............................#",

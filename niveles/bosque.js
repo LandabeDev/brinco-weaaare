@@ -6,12 +6,12 @@
 Juego.registrarNivel({
   nombre: "El bosque",
   tema: {
-    cielo: ["#8FD3A8", "#E3F6D8"],
-    montes: ["#4E9A63", "#2F7148"],
-    tierra: "#5A3B22",
-    hierba: "#3FA34D",
-    madera: "#B07A45",
-    jugadora: "#FF5A5F",
+    cielo: ["#A9CFA0", "#E4F1D6"],
+    montes: ["#7FA67A", "#5E8A5C"],
+    tierra: "#8A5A36",
+    hierba: "#7DB36A",
+    madera: "#D9C9A3",
+    jugadora: "#8FC9C4",
   },
   mapa: [
     ".............................................................................#",

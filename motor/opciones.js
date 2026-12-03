@@ -231,6 +231,24 @@
     $("boton-abrir-opciones").addEventListener("click", abrir);
     $("boton-abrir-opciones-pausa").addEventListener("click", abrir);
     $("boton-cerrar-opciones").addEventListener("click", cerrar);
+
+    // Pantalla completa: con el botón o con la tecla F
+    const botonCompleta = $("boton-pantalla-completa");
+    function alternarPantallaCompleta() {
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+        return;
+      }
+      const intento = document.documentElement.requestFullscreen();
+      if (intento && intento.catch) intento.catch(() => Juego.anunciar("Este navegador no permite pantalla completa."));
+    }
+    botonCompleta.addEventListener("click", alternarPantallaCompleta);
+    document.addEventListener("fullscreenchange", () => {
+      botonCompleta.textContent = document.fullscreenElement ? "Salir de pantalla completa" : "Pantalla completa";
+    });
+    addEventListener("keydown", (e) => {
+      if (e.code === "KeyF" && !e.repeat && ["titulo", "jugando", "pausa"].includes(Juego.estado)) alternarPantallaCompleta();
+    });
     $("boton-restaurar-teclas").addEventListener("click", () => {
       teclasPropias = {};
       aplicarTeclas();
