@@ -246,7 +246,7 @@
   function cargarNivel(indice) {
     const nivel = Juego.niveles[indice];
     Juego.nivelActual = indice;
-    Juego.tema = Object.assign({}, TEMA_BASE); // misma gama en todos los niveles
+    Juego.tema = Object.assign({}, TEMA_BASE, nivel.tema || {});
     Juego.mapa = nivel.mapa.map((fila) => fila.split(""));
     Juego.cosas = [];
     let inicio = { x: 2, y: 2 };

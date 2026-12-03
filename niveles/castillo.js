@@ -7,12 +7,12 @@
 Juego.registrarNivel({
   nombre: "El castillo",
   tema: {
-    cielo: ["#2B2D42", "#4A4E69"],
-    montes: ["#3A3D58", "#30324A"],
-    tierra: "#6C6F7F",
-    hierba: "#9A9DB0",
-    madera: "#A47148",
-    jugadora: "#FFD23F",
+    cielo: ["#5A4E7C", "#8C7AA8"],
+    montes: ["#4A3F66", "#3A3150"],
+    tierra: "#7E5A8E",
+    hierba: "#B9A3CF",
+    madera: "#E0A22A",
+    jugadora: "#8FC9C4",
   },
   mapa: [
     "######################################...#############################",

@@ -6,12 +6,12 @@
 Juego.registrarNivel({
   nombre: "La montaña helada",
   tema: {
-    cielo: ["#5B7DB1", "#D6E6F5"],
-    montes: ["#A9C4E0", "#7E9CC0"],
-    tierra: "#5E6B7D",
-    hierba: "#F2F7FC",
-    madera: "#8C7A6B",
-    jugadora: "#FF5A5F",
+    cielo: ["#B7CDE6", "#EEF5FB"],
+    montes: ["#9DB8D6", "#7E9CBF"],
+    tierra: "#8FA3B8",
+    hierba: "#F4F8FB",
+    madera: "#CFE3EE",
+    jugadora: "#8FC9C4",
   },
   mapa: [
     "...............................................................................#",
