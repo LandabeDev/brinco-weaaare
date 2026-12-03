@@ -30,6 +30,7 @@
         <div class="botones">
           <button type="button" id="boton-empezar">Jugar</button>
           <button type="button" id="boton-abrir-opciones" class="secundario">Opciones</button>
+          <button type="button" id="boton-ayuda" class="secundario">Cómo jugar</button>
           <button type="button" id="boton-pantalla-completa" class="secundario">Pantalla completa</button>
         </div>
         <p class="ayuda" id="ayuda-teclas">← → o A D para moverte · Espacio para saltar · R para reintentar · Esc para pausar</p>
@@ -105,6 +106,60 @@
         </div>
       </section>
 
+      <section id="pantalla-ayuda" class="pantalla opciones" aria-labelledby="titulo-ayuda" hidden>
+        <div class="cabecera-opciones">
+          <h2 id="titulo-ayuda" tabindex="-1">Cómo jugar</h2>
+          <button type="button" id="boton-cerrar-ayuda">Volver</button>
+        </div>
+        <div class="grupos">
+          <fieldset>
+            <legend>Objetivo</legend>
+            <p class="nota">Llega a la meta (G) de cada nivel. Hay cinco niveles: pásalos todos.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Controles</legend>
+            <ul class="lista-ayuda">
+              <li>← → o A D: moverte</li>
+              <li>Espacio, ↑ o W: saltar. Cuanto más lo mantienes, más alto.</li>
+              <li>R: volver a empezar el nivel</li>
+              <li>Esc o P: pausa (desde ahí, Opciones y Saltar este nivel)</li>
+              <li>F: pantalla completa</li>
+            </ul>
+          </fieldset>
+
+          <fieldset>
+            <legend>Consejos</legend>
+            <ul class="lista-ayuda">
+              <li>Si te caes, vuelves a la última bandera (C) o al inicio.</li>
+              <li>Pisa a los bichos malvas por encima para aplastarlos. De lado, hacen daño.</li>
+              <li>La llave (K) abre una puerta (P). Se gasta al abrir.</li>
+              <li>La pluma (D) te da un salto extra hasta el final del nivel.</li>
+              <li>El interruptor de gravedad (Y) la da la vuelta de un toque.</li>
+              <li>En el hielo cuesta frenar. En Opciones puedes activar el agarre.</li>
+              <li>El viento empuja en ráfagas: espera a la calma para cruzar.</li>
+              <li>El jefe avisa antes de embestir. Sáltale encima cuando se maree contra la pared. Tres golpes.</li>
+            </ul>
+          </fieldset>
+
+          <fieldset>
+            <legend>Cómo pasar cada nivel</legend>
+            <ul class="lista-ayuda">
+              <li><b>1. Tutorial:</b> salta los pinchos y los bloques y llega a la G.</li>
+              <li><b>2. El bosque:</b> pisa a los bichos y cruza el foso con la pluma (D).</li>
+              <li><b>3. La montaña helada:</b> cruza el hielo y espera a que el viento esté en calma.</li>
+              <li><b>4. El castillo:</b> coge la llave de arriba, sube con la gravedad (Y) y abre las puertas (P).</li>
+              <li><b>5. El jefe:</b> sube a una plataforma, espera el aviso y sáltale encima tres veces.</li>
+            </ul>
+          </fieldset>
+
+          <fieldset>
+            <legend>¿Se atasca?</legend>
+            <p class="nota">En Opciones: Invencible, Salto extra o velocidad más lenta. En la pausa: Saltar este nivel.</p>
+          </fieldset>
+        </div>
+      </section>
+
       <section id="pantalla-nivel" class="pantalla" aria-labelledby="titulo-nivel" hidden>
         <h2 id="titulo-nivel">¡<span id="nivel-superado-nombre"></span> superado!</h2>
         <p>Siguiente: <b id="nivel-siguiente-nombre"></b></p>
@@ -143,6 +198,7 @@
     <script src="mecanicas/doble-salto.js"></script>
     <script src="mecanicas/gravedad.js"></script>
     <script src="mecanicas/jefe.js"></script>
+    <script src="mecanicas/carteles.js"></script>
     <script src="motor/fieltro-dibujo.js"></script>
 
     <!-- 3. Los niveles, en el orden en que se juegan. Añade aquí el tuyo. -->
