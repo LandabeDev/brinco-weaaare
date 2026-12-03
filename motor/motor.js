@@ -726,13 +726,14 @@
       titulo: "pantalla-titulo",
       pausa: "pantalla-pausa",
       opciones: "pantalla-opciones",
+      ayuda: "pantalla-ayuda",
       nivelSuperado: "pantalla-nivel",
       fin: "pantalla-fin",
     };
     Object.entries(pantallas).forEach(([estado, id]) => {
       document.getElementById(id).hidden = Juego.estado !== estado;
     });
-    document.getElementById("hud").hidden = Juego.estado === "titulo" || Juego.estado === "opciones";
+    document.getElementById("hud").hidden = ["titulo", "opciones", "ayuda"].includes(Juego.estado);
     if (Juego.estado === "nivelSuperado") {
       document.getElementById("nivel-superado-nombre").textContent = Juego.niveles[Juego.nivelActual].nombre;
       document.getElementById("nivel-siguiente-nombre").textContent = Juego.niveles[Juego.nivelActual + 1].nombre;
@@ -793,6 +794,11 @@
     actualizarPantallas();
     lienzo.focus();
   };
+  Juego.abrirAyuda = function () {
+    Juego.estado = "ayuda";
+    actualizarPantallas();
+    document.getElementById("titulo-ayuda").focus();
+  };
   Juego.irAlTitulo = function () {
     Juego.estado = "titulo";
     Juego.mapa = [];
@@ -807,6 +813,8 @@
     document.getElementById("boton-titulo").addEventListener("click", Juego.irAlTitulo);
     document.getElementById("boton-inicio-nivel").addEventListener("click", Juego.irAlTitulo);
     document.getElementById("boton-inicio-fin").addEventListener("click", Juego.irAlTitulo);
+    document.getElementById("boton-ayuda").addEventListener("click", Juego.abrirAyuda);
+    document.getElementById("boton-cerrar-ayuda").addEventListener("click", Juego.irAlTitulo);
     document.getElementById("boton-otra").addEventListener("click", Juego.empezar);
     const lista = document.getElementById("lista-niveles");
     lista.textContent = "";
