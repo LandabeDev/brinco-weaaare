@@ -12,9 +12,10 @@ body {
   color: #ffffff;
 }
 
+/* El juego ocupa toda la ventana, con la mayor proporción 16:9 que quepa */
 .marco {
   position: relative;
-  width: min(960px, 100vw);
+  width: min(100vw, calc(100vh * 16 / 9));
   aspect-ratio: 16 / 9;
 }
 
